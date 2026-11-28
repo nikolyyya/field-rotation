@@ -103,22 +103,28 @@ function Workspace({ session, onLogout }: { session: Session; onLogout: () => vo
 
   return (
     <div className="workspace">
-      <aside className="sidebar">
-        <p className="brand">Полевой журнал</p>
-        <nav aria-label="Разделы журнала">
-          {navigation.map((item) => (
-            <button key={item} type="button" aria-current={item === page ? 'page' : undefined}
-              onClick={() => setPage(item)}>
-              {item === 'stats' ? 'Статистика' : sections[item].title}
-            </button>
-          ))}
-        </nav>
-        <div className="account">
-          <span>{session.email}</span>
-          <button type="button" className="button" onClick={onLogout}>Выйти</button>
+      <header className="journal-header">
+        <div className="masthead">
+          <div className="frame masthead-inner">
+            <p className="brand">Полевой журнал</p>
+            <div className="account">
+              <span>{session.email}</span>
+              <button type="button" className="button" onClick={onLogout}>Выйти</button>
+            </div>
+          </div>
         </div>
-      </aside>
-      <main className="content">
+        <div className="nav-strip">
+          <nav className="frame journal-nav" aria-label="Разделы журнала">
+            {navigation.map((item) => (
+              <button key={item} type="button" aria-current={item === page ? 'page' : undefined}
+                onClick={() => setPage(item)}>
+                {item === 'stats' ? 'Статистика' : sections[item].title}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main className="frame content">
         {loadError && (
           <div className="load-error">
             <p className="error" role="alert">{loadError}</p>

@@ -237,7 +237,7 @@ export function RecordPage({ resource, records, request, refresh }: {
       {error && <p className="error" role="alert">{error}</p>}
       {rows.length
         ? <div className="panel table-wrap" tabIndex={0} role="region" aria-label={section.title}>
-          <table>
+          <table data-resource={resource}>
             <thead><tr>
               {headers.map((header) => <th scope="col" key={header}>{header}</th>)}
               <th scope="col">Действия</th>

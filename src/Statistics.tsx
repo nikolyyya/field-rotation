@@ -7,8 +7,12 @@ import type { RequestApi } from './App';
 import { errorMessage } from './api';
 
 const formatNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
-const tick = { fill: '#52635a', fontSize: 14 };
-const green = '#34734d';
+const tick = { fill: '#5c584c', fontSize: 14 };
+const axis = { stroke: '#bcb5a3' };
+const grid = '#e1dbcc';
+const olive = '#647443';
+const clay = '#995734';
+const tooltipStyle = { background: '#fffdf8', borderColor: '#cbc3b0' };
 
 export default function Statistics({ sowings, request }: { sowings: Sowing[]; request: RequestApi }) {
   const seasons = [...new Set(sowings.map(({ season }) => season))].sort((a, b) => b - a);
@@ -66,12 +70,13 @@ function Charts({ season, request }: { season: number; request: RequestApi }) {
         {stats.areas.length
           ? <ResponsiveContainer width="100%" height={Math.max(260, stats.areas.length * 36 + 44)}>
             <BarChart data={stats.areas} layout="vertical" margin={{ right: 14, left: 4 }} accessibilityLayer>
-              <CartesianGrid stroke="#e5ebe6" horizontal={false} />
-              <XAxis type="number" tick={tick} />
-              <YAxis type="category" dataKey="crop" width={105} tick={tick}
+              <CartesianGrid stroke={grid} horizontal={false} />
+              <XAxis type="number" tick={tick} axisLine={axis} tickLine={false} />
+              <YAxis type="category" dataKey="crop" width={105} tick={tick} axisLine={axis} tickLine={false}
                 tickFormatter={(name: string) => name.length > 14 ? `${name.slice(0, 13)}…` : name} />
-              <Tooltip formatter={(value) => [`${formatNumber.format(Number(value))} га`, 'Площадь']} />
-              <Bar dataKey="area" fill={green} barSize={22} radius={[0, 4, 4, 0]} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: '#f0ecdf' }}
+                formatter={(value) => [`${formatNumber.format(Number(value))} га`, 'Площадь']} />
+              <Bar dataKey="area" fill={olive} barSize={22} />
             </BarChart>
           </ResponsiveContainer>
           : <p className="empty">В этом сезоне нет посевов.</p>}
@@ -82,12 +87,12 @@ function Charts({ season, request }: { season: number; request: RequestApi }) {
         {stats.yields.length
           ? <ResponsiveContainer width="100%" height={260}>
             <LineChart data={stats.yields} margin={{ right: 16, left: 0, top: 8 }} accessibilityLayer>
-              <CartesianGrid stroke="#e5ebe6" vertical={false} />
-              <XAxis dataKey="season" tick={tick} />
-              <YAxis width={42} tick={tick} domain={[0, 'auto']} />
-              <Tooltip labelFormatter={(value) => `Сезон ${value}`}
+              <CartesianGrid stroke={grid} vertical={false} />
+              <XAxis dataKey="season" tick={tick} axisLine={axis} tickLine={false} />
+              <YAxis width={42} tick={tick} axisLine={false} tickLine={false} domain={[0, 'auto']} />
+              <Tooltip contentStyle={tooltipStyle} labelFormatter={(value) => `Сезон ${value}`}
                 formatter={(value) => [`${formatNumber.format(Number(value))} т/га`, 'Урожайность']} />
-              <Line dataKey="yield" stroke={green} strokeWidth={2} dot={{ r: 4 }} />
+              <Line dataKey="yield" stroke={clay} strokeWidth={2} dot={{ r: 4, fill: '#fffdf8' }} />
             </LineChart>
           </ResponsiveContainer>
           : <p className="empty">Укажите урожайность хотя бы в одном посеве.</p>}
